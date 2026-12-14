@@ -69,6 +69,12 @@ body{background:var(--bg);color:var(--fg);font-family:"Noto Sans JP",system-ui,s
 .pb .pl::after{content:"";border-left:20px solid #fff;border-block:12px solid transparent;margin-left:6px}
 .pb:hover .pl{transform:scale(1.12);background:#5aa8ffcc}
 .w figcaption{position:relative;z-index:1;margin-top:14px;display:flex;flex-direction:column;gap:2px;font-size:15px}
+.c .use{margin-top:12px;font-size:13px;color:#9fc3ff;line-height:1.6}.c .use b{display:inline-block;margin-right:8px;padding:1px 8px;border:1px solid #5aa8ff88;border-radius:999px;font-size:11px;letter-spacing:.1em;color:#cfe0ff}
+.contact .mail{margin-top:14px;color:#cfe0ff;letter-spacing:.04em;user-select:all}
+.co{max-width:640px;display:grid;gap:0;border-top:1px solid var(--line)}
+.co>div{display:grid;grid-template-columns:9em 1fr;gap:12px;padding:16px 2px;border-bottom:1px solid var(--line)}
+.co dt{color:#9fb0d6;font-size:14px;letter-spacing:.08em}.co dd{margin:0}
+@media (max-width:560px){.co>div{grid-template-columns:1fr;gap:2px}}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
 .bd{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font:700 14px/1 "Noto Sans JP",sans-serif;letter-spacing:.04em;color:#2a1c00;background:linear-gradient(135deg,#ffe9a6,#f2c14e 55%,#d99a1c);box-shadow:0 0 0 1px #fff6,0 6px 22px #f2c14e55}
 .bd i{font-style:normal;font-size:11px}
@@ -248,7 +254,7 @@ details p{margin-top:10px;color:#b9c3dc;font-size:15px}
   <div class="wg">
     <figure class="w w1" style="--poster:url(assets/work8.jpg)"><span class="no">01</span>
       <button class="pb rv" type="button" data-src="assets/work8.mp4" aria-label="作品01を再生"><video src="assets/work8.mp4" poster="assets/work8.jpg" muted loop playsinline preload="none"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
-      <figcaption><span class="tag">化粧品PRアニメ(漫画広告・架空商品のサンプル)</span><strong>作品 01</strong><div class="spec"><span>9:16 縦型</span><span>63.1 SEC</span><span>SAMPLE</span></div></figcaption></figure>
+      <figcaption><span class="tag">化粧品PRアニメ(縦型ショート広告サンプル)</span><strong>作品 01</strong><div class="spec"><span>9:16 縦型</span><span>63.1 SEC</span><span>SAMPLE</span></div></figcaption></figure>
     <figure class="w w2" data-par="-0.08" style="--poster:url(assets/work1.jpg)"><span class="no">02</span>
       <button class="pb rv" type="button" data-src="assets/work1.mp4" aria-label="作品02を再生"><video src="assets/work1.mp4" poster="assets/work1.jpg" muted loop playsinline preload="none"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
       <figcaption><div class="badges"><span class="bd"><i>▶</i>再生数 100万回突破</span></div><span class="tag">日常系アニメ</span><strong>作品 02</strong><div class="spec"><span>9:16 縦型</span><span>12.7 SEC</span></div></figcaption></figure>
@@ -257,13 +263,13 @@ details p{margin-top:10px;color:#b9c3dc;font-size:15px}
       <figcaption><div class="badges"><span class="bd"><i>▶</i>再生数 100万回突破</span><span class="bd"><i>★</i>登録者 3,000人突破</span></div><span class="tag">シニア向けアニメ(YouTube)</span><strong>作品 03</strong><div class="spec"><span>16:9 横型</span><span>18.5 SEC</span></div></figcaption></figure>
     <figure class="w w4" style="--poster:url(assets/work3.jpg)"><span class="no">04</span>
       <button class="pb rv" type="button" data-src="assets/work3.mp4" aria-label="作品04を再生"><video src="assets/work3.mp4" poster="assets/work3.jpg" muted loop playsinline preload="none"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
-      <figcaption><span class="tag">心理学系アニメーション(Claude Code制作)</span><strong>作品 04</strong><div class="spec"><span>16:9 横型</span><span>22.2 SEC</span></div></figcaption></figure>
+      <figcaption><span class="tag">心理学・データ解説アニメーション</span><strong>作品 04</strong><div class="spec"><span>16:9 横型</span><span>22.2 SEC</span></div></figcaption></figure>
     <figure class="w w5" style="--poster:url(assets/work5.jpg)"><span class="no">05</span>
       <button class="pb rv" type="button" data-src="assets/work5.mp4" aria-label="作品05を再生"><video src="assets/work5.mp4" poster="assets/work5.jpg" muted loop playsinline preload="none"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
       <figcaption><span class="tag">メイキング(ラフ絵コンテ → 完成映像)</span><strong>作品 05</strong><div class="spec"><span>16:9 横型</span><span>43.7 SEC</span></div></figcaption></figure>
     <figure class="w w6" style="--poster:url(assets/work6.jpg)"><span class="no">06</span>
       <button class="pb rv" type="button" data-src="assets/work6.mp4" aria-label="作品06を再生"><video src="assets/work6.mp4" poster="assets/work6.jpg" muted loop playsinline preload="none"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
-      <figcaption><span class="tag">解説アニメ(Claude Codeの動画制作を、コードで口パク)</span><strong>作品 06</strong><div class="spec"><span>16:9 横型</span><span>11.9 SEC</span></div></figcaption></figure>
+      <figcaption><span class="tag">解説動画(プログラム制御による自動口パク)</span><strong>作品 06</strong><div class="spec"><span>16:9 横型</span><span>11.9 SEC</span></div></figcaption></figure>
   </div>
 </section>
 
@@ -280,10 +286,10 @@ details p{margin-top:10px;color:#b9c3dc;font-size:15px}
   <h2 id="sv-title">制作できる映像</h2>
   <p class="lead">ジャンルに合わせて、見せ方も作り方も変えます。まずは目的と見る人を伺い、いちばん届く形を一緒に決めます。</p>
   <div class="cards">
-    <div class="c"><span class="n">01</span><h3>日常系・ドラマアニメ</h3><p>登場人物の表情と感情の動きで、共感を生む短編。縦型ショートにも対応します。</p></div>
-    <div class="c"><span class="n">02</span><h3>シニア向けアニメ</h3><p>見やすさと分かりやすさを重視した、シニア層に届く物語。YouTubeで再生100万回を超えた制作の経験があります。</p></div>
-    <div class="c"><span class="n">03</span><h3>解説・心理学系アニメーション</h3><p>むずかしい理論や研究の話を、図と人物の動きで見せる映像。内容の正確さを大切に作ります。</p></div>
-    <div class="c"><span class="n">04</span><h3>ファンタジー・オープニング映像</h3><p>ブランドやチャンネルの世界観を、数十秒の映像で伝える導入アニメーション。ロゴの演出も含めて制作します。</p></div>
+    <div class="c"><span class="n">01</span><h3>日常系・ドラマアニメ</h3><p>登場人物の表情と感情の動きで、共感を生む短編。縦型ショートにも対応します。</p><p class="use"><b>用途</b>サービス・商品PRアニメ / SNS広告</p></div>
+    <div class="c"><span class="n">02</span><h3>シニア向けアニメ</h3><p>見やすさと分かりやすさを重視した、シニア層に届く物語。YouTubeで再生100万回を超えた制作の経験があります。</p><p class="use"><b>用途</b>シニア向け商品・サービスの紹介 / YouTube運用</p></div>
+    <div class="c"><span class="n">03</span><h3>解説・心理学系アニメーション</h3><p>むずかしい理論や研究の話を、図と人物の動きで見せる映像。内容の正確さを大切に作ります。</p><p class="use"><b>用途</b>解説・研修・マニュアル動画</p></div>
+    <div class="c"><span class="n">04</span><h3>ファンタジー・オープニング映像</h3><p>ブランドやチャンネルの世界観を、数十秒の映像で伝える導入アニメーション。ロゴの演出も含めて制作します。</p><p class="use"><b>用途</b>会社紹介・採用ムービー / チャンネルのオープニング</p></div>
   </div>
 </section>
 
@@ -328,8 +334,8 @@ details p{margin-top:10px;color:#b9c3dc;font-size:15px}
   <p class="eyebrow">CONTACT</p>
   <h2 id="ct-title">まずは、気軽にご相談ください。</h2>
   <p class="lead">企画の段階でも、アイデアだけでも構いません。お伝えいただいた内容をもとに、ご提案します。</p>
-  <a class="btn" href="#contact" aria-disabled="true">お問い合わせフォームへ</a><br>
-  <span class="todo">【仮】お問い合わせ先(フォームURL・SNS)が未定のため、リンクは未設定です</span>
+  <a class="btn" href="mailto:info.studioveris@gmail.com?subject=%E5%88%B6%E4%BD%9C%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する</a>
+  <p class="mail">info.studioveris@gmail.com</p>
 </section>
 
 
@@ -337,6 +343,17 @@ details p{margin-top:10px;color:#b9c3dc;font-size:15px}
 
 <dialog id="lb" aria-label="動画プレーヤー"><button class="x" type="button" id="lbx">CLOSE ✕</button><video id="lbv" controls playsinline></video></dialog>
 </main>
+<section class="sec company" id="company" aria-labelledby="co-title">
+  <p class="eyebrow">COMPANY</p>
+  <h2 id="co-title">運営概要</h2>
+  <dl class="co">
+    <div><dt>スタジオ名</dt><dd>studio VERIS</dd></div>
+    <div><dt>代表</dt><dd>小川 真輝</dd></div>
+    <div><dt>事業内容</dt><dd>法人向けアニメーション・映像の企画制作</dd></div>
+    <div><dt>お問い合わせ</dt><dd>info.studioveris@gmail.com</dd></div>
+  </dl>
+</section>
+
 <footer class="footer"><img src="assets/logo.png" alt="studio VERIS" style="height:84px;width:auto;display:block;margin:0 auto 14px">© studio VERIS</footer>
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
