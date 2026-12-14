@@ -7,7 +7,8 @@
 <meta name="description" content="studio VERIS アニメーション制作スタジオ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="image" href="assets/opening-poster.jpg">
 <style>
 :root{--bg:#070b16;--fg:#eef3ff;--accent:#5aa8ff;--line:rgba(255,255,255,.18)}
 *{box-sizing:border-box;margin:0}
@@ -46,8 +47,8 @@ body{background:var(--bg);color:var(--fg);font-family:"Noto Sans JP",system-ui,s
 .strip{overflow:hidden;padding:26px 0;background:#04070f;border-block:1px solid var(--line);
   background-image:repeating-linear-gradient(90deg,#1a2238 0 14px,transparent 14px 30px),repeating-linear-gradient(90deg,#1a2238 0 14px,transparent 14px 30px);
   background-size:100% 8px,100% 8px;background-position:0 6px,0 calc(100% - 6px);background-repeat:no-repeat}
-.strip .tr{display:flex;gap:14px;width:max-content;animation:roll 46s linear infinite}
-.strip:hover .tr{animation-play-state:paused}
+.strip .tr{display:flex;gap:14px;width:max-content;will-change:transform}
+.strip{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.strip.drag{cursor:grabbing}.strip img{pointer-events:none;-webkit-user-drag:none}
 .strip img{height:190px;width:auto;border-radius:3px;display:block;filter:saturate(1.05)}
 @keyframes roll{to{transform:translateX(-50%)}}
 
@@ -162,6 +163,51 @@ details p{margin-top:10px;color:#b9c3dc;font-size:15px}
   .strip .tr{animation:none}.rv{clip-path:none;opacity:1;transition:none}.w .no,.w figcaption{opacity:1;transform:none;transition:none}
   .tc i{animation:none}.pb,.pb:hover{transition:none;transform:none}
 }
+
+/* ===== 漫画→広告アニメ 3D(スクロール連動) ===== */
+#showcase{position:relative;height:380vh;background:#070b16}
+.ms-st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 80% at 50% 20%,#1d1a4a 0,#0d1230 55%,#1b0f2e 100%)}
+#ms-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ms-t{position:absolute;left:0;right:0;text-align:center;font-weight:800;color:#fff;letter-spacing:.04em;line-height:1.35;opacity:0;pointer-events:none;padding:0 16px;
+  text-shadow:0 0 30px rgba(120,170,255,.9),0 4px 18px rgba(0,0,0,.8)}
+.ms-t.top{top:13%;font-size:clamp(30px,7.2vw,76px)}
+.ms-t.end{bottom:7%;font-size:clamp(24px,5vw,52px)}
+.ms-t.end small{display:block;margin-top:10px;font-size:clamp(13px,2vw,18px);font-weight:600;color:#cdd8f5;letter-spacing:.1em}
+.ms-t.end .btn{pointer-events:auto;margin-top:18px;display:inline-block}
+.ms-t b{color:#7fc0ff}
+.ms-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:600 12px "Barlow Condensed",sans-serif;letter-spacing:.3em;color:#9fb0d6;opacity:.85}
+.ms-hint i{display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(#9fb0d6,transparent);animation:mshint 1.6s ease-in-out infinite}
+@keyframes mshint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.ms-fb{display:none;position:absolute;inset:0;background:#0d1230 center/contain no-repeat url(assets/ms/page.jpg)}
+.nogl .ms-fb{display:block}
+
+/* 制作事例:3D奥行きギャラリー(assets/works3d.js が有効なときだけ) */
+.works.gl3{height:340vh;overflow:visible;padding:0;max-width:none}
+.works.gl3>.eyebrow,.works.gl3>h2,.works.gl3>.wg,.works.gl3>.bgtxt{display:none}
+.works.gl3>.w3-st{max-width:none;width:100%;padding:0}
+.w3-st{--tint:31,42,90;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 90% at 50% 25%,rgba(var(--tint),1) 0,#0b1030 58%,#060916 100%)}
+.w3-st canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.w3-head{position:absolute;left:max(20px,4vw);top:84px;display:flex;flex-direction:column;pointer-events:none}
+.w3-head span{font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.35em;color:#9fb0d6}
+.w3-head b{font-size:clamp(20px,2.6vw,28px);letter-spacing:.06em}
+.w3-caps{position:absolute;left:0;right:0;bottom:0;height:36%;pointer-events:none;background:linear-gradient(transparent,rgba(6,9,22,.78))}
+.w3-cap{position:absolute;left:max(20px,4vw);right:max(20px,4vw);bottom:max(26px,5svh);opacity:0;display:flex;flex-direction:column;gap:3px;max-width:34em;padding-left:0}
+.w3-cap .n{font:700 clamp(54px,9vw,110px)/.85 "Barlow Condensed",sans-serif;color:transparent;-webkit-text-stroke:1.5px #ffffff66;margin-bottom:4px}
+.w3-cap strong{font-size:clamp(20px,2.4vw,26px)}
+.w3-cap .tag{color:#cfe0ff;font-size:15px}
+.w3-play{align-self:flex-start;margin-top:10px;cursor:pointer;font:700 14px "Noto Sans JP",sans-serif;letter-spacing:.06em;color:#08122a;background:#fff;border:0;border-radius:999px;padding:10px 20px}
+.w3-nav{position:absolute;right:max(16px,3vw);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px}
+.w3-nav button{width:10px;height:10px;padding:0;border-radius:50%;border:1.5px solid #ffffffaa;background:transparent;cursor:pointer;transition:.3s}
+.w3-nav button.on{background:#fff;transform:scale(1.5)}
+.w3-hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font:600 12px "Barlow Condensed",sans-serif;letter-spacing:.3em;color:#9fb0d6;pointer-events:none}
+.w3-hint i{display:block;width:1px;height:30px;margin:8px auto 0;background:linear-gradient(#9fb0d6,transparent)}
+@media (min-width:900px){.w3-cap{left:max(24px,6vw)}}
+@media (max-width:700px){.w3-head{top:76px}.w3-cap{align-items:flex-start}.w3-caps{height:38%}}
+.ms-cap{position:absolute;left:max(20px,4vw);top:84px;font:600 13px "Barlow Condensed","Noto Sans JP",sans-serif;letter-spacing:.18em;color:#9fb0d6;pointer-events:none}
+.ms-cap b{color:#fff;font-weight:700}
+.ms-end{position:absolute;left:0;right:0;bottom:max(28px,6svh);text-align:center;opacity:0}
+.nogl{display:none}
+@media (prefers-reduced-motion:reduce){#showcase{height:auto}.ms-st{height:100vh}.ms-hint i{animation:none}}
 </style>
 </head>
 <body>
@@ -174,7 +220,7 @@ details p{margin-top:10px;color:#b9c3dc;font-size:15px}
 <section class="hero" id="hero" aria-label="オープニングアニメーション">
   <h1 class="vh">studio VERIS</h1>
   <div class="stage">
-    <video id="v" src="assets/opening.mp4" poster="assets/opening-poster.jpg" muted playsinline preload="auto" autoplay aria-hidden="true"></video>
+    <video id="v" poster="assets/opening-poster.jpg" muted playsinline preload="auto" autoplay aria-hidden="true"></video><script>(function(){var v=document.getElementById("v");v.src=(innerWidth<760||(navigator.connection&&navigator.connection.saveData))?"assets/opening_sm.mp4":"assets/opening_web.mp4"})()</script>
     <span class="m tl"></span><span class="m tr"></span><span class="m bl"></span><span class="m br"></span>
     <div class="tc"><i></i><span id="tc">00:00:00</span></div>
   </div>
@@ -184,8 +230,9 @@ details p{margin-top:10px;color:#b9c3dc;font-size:15px}
   </div>
 </section>
 
+
 <div class="strip" aria-hidden="true"><div class="tr" id="tr">
-  <img src="assets/work8.jpg" alt=""><img src="assets/work4.jpg" alt=""><img src="assets/work1.jpg" alt=""><img src="assets/work3.jpg" alt=""><img src="assets/work5.jpg" alt=""><img src="assets/work6.jpg" alt=""><img src="assets/opening-poster.jpg" alt="">
+  <img src="assets/work8.jpg" width="540" height="960" alt=""><img src="assets/work4.jpg" width="1280" height="720" alt=""><img src="assets/work1.jpg" width="720" height="1254" alt=""><img src="assets/work3.jpg" width="1280" height="720" alt=""><img src="assets/work5.jpg" width="1280" height="720" alt=""><img src="assets/work6.jpg" width="1280" height="720" alt=""><img src="assets/opening-poster.jpg" width="1620" height="1080" alt="">
 </div></div>
 
 <section class="band" aria-labelledby="value-title" style="background:linear-gradient(180deg,#0b1328,#070b16);padding:90px max(20px,4vw);text-align:center">
@@ -200,23 +247,31 @@ details p{margin-top:10px;color:#b9c3dc;font-size:15px}
   <h2 id="works-title">制作事例</h2>
   <div class="wg">
     <figure class="w w1" style="--poster:url(assets/work8.jpg)"><span class="no">01</span>
-      <button class="pb rv" type="button" data-src="assets/work8.mp4" aria-label="作品01を再生"><video src="assets/work8.mp4" poster="assets/work8.jpg" muted loop playsinline preload="metadata"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
+      <button class="pb rv" type="button" data-src="assets/work8.mp4" aria-label="作品01を再生"><video src="assets/work8.mp4" poster="assets/work8.jpg" muted loop playsinline preload="none"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
       <figcaption><span class="tag">化粧品PRアニメ(漫画広告・架空商品のサンプル)</span><strong>作品 01</strong><div class="spec"><span>9:16 縦型</span><span>63.1 SEC</span><span>SAMPLE</span></div></figcaption></figure>
     <figure class="w w2" data-par="-0.08" style="--poster:url(assets/work1.jpg)"><span class="no">02</span>
-      <button class="pb rv" type="button" data-src="assets/work1.mp4" aria-label="作品02を再生"><video src="assets/work1.mp4" poster="assets/work1.jpg" muted loop playsinline preload="metadata"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
+      <button class="pb rv" type="button" data-src="assets/work1.mp4" aria-label="作品02を再生"><video src="assets/work1.mp4" poster="assets/work1.jpg" muted loop playsinline preload="none"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
       <figcaption><div class="badges"><span class="bd"><i>▶</i>再生数 100万回突破</span></div><span class="tag">日常系アニメ</span><strong>作品 02</strong><div class="spec"><span>9:16 縦型</span><span>12.7 SEC</span></div></figcaption></figure>
     <figure class="w w3" style="--poster:url(assets/work4.jpg)"><span class="no">03</span>
-      <button class="pb rv" type="button" data-src="assets/work4.mp4" aria-label="作品03を再生"><video src="assets/work4.mp4" data-loop-end="3.2" poster="assets/work4.jpg" muted loop playsinline preload="metadata"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
+      <button class="pb rv" type="button" data-src="assets/work4.mp4" aria-label="作品03を再生"><video src="assets/work4.mp4" data-loop-end="3.2" poster="assets/work4.jpg" muted loop playsinline preload="none"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
       <figcaption><div class="badges"><span class="bd"><i>▶</i>再生数 100万回突破</span><span class="bd"><i>★</i>登録者 3,000人突破</span></div><span class="tag">シニア向けアニメ(YouTube)</span><strong>作品 03</strong><div class="spec"><span>16:9 横型</span><span>18.5 SEC</span></div></figcaption></figure>
     <figure class="w w4" style="--poster:url(assets/work3.jpg)"><span class="no">04</span>
-      <button class="pb rv" type="button" data-src="assets/work3.mp4" aria-label="作品04を再生"><video src="assets/work3.mp4" poster="assets/work3.jpg" muted loop playsinline preload="metadata"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
+      <button class="pb rv" type="button" data-src="assets/work3.mp4" aria-label="作品04を再生"><video src="assets/work3.mp4" poster="assets/work3.jpg" muted loop playsinline preload="none"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
       <figcaption><span class="tag">心理学系アニメーション(Claude Code制作)</span><strong>作品 04</strong><div class="spec"><span>16:9 横型</span><span>22.2 SEC</span></div></figcaption></figure>
     <figure class="w w5" style="--poster:url(assets/work5.jpg)"><span class="no">05</span>
-      <button class="pb rv" type="button" data-src="assets/work5.mp4" aria-label="作品05を再生"><video src="assets/work5.mp4" poster="assets/work5.jpg" muted loop playsinline preload="metadata"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
+      <button class="pb rv" type="button" data-src="assets/work5.mp4" aria-label="作品05を再生"><video src="assets/work5.mp4" poster="assets/work5.jpg" muted loop playsinline preload="none"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
       <figcaption><span class="tag">メイキング(ラフ絵コンテ → 完成映像)</span><strong>作品 05</strong><div class="spec"><span>16:9 横型</span><span>43.7 SEC</span></div></figcaption></figure>
     <figure class="w w6" style="--poster:url(assets/work6.jpg)"><span class="no">06</span>
-      <button class="pb rv" type="button" data-src="assets/work6.mp4" aria-label="作品06を再生"><video src="assets/work6.mp4" poster="assets/work6.jpg" muted loop playsinline preload="metadata"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
+      <button class="pb rv" type="button" data-src="assets/work6.mp4" aria-label="作品06を再生"><video src="assets/work6.mp4" poster="assets/work6.jpg" muted loop playsinline preload="none"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
       <figcaption><span class="tag">解説アニメ(Claude Codeの動画制作を、コードで口パク)</span><strong>作品 06</strong><div class="spec"><span>16:9 横型</span><span>11.9 SEC</span></div></figcaption></figure>
+  </div>
+</section>
+
+<section id="showcase" aria-label="化粧品PRアニメ 全カット">
+  <div class="ms-st">
+    <canvas id="ms-canvas" aria-hidden="true"></canvas>
+    <div class="ms-cap">作品 01 ・ 化粧品PRアニメ <b>全29カット</b></div>
+    <div class="ms-end"><a class="btn" href="#contact">制作を相談する</a></div>
   </div>
 </section>
 
@@ -284,6 +339,9 @@ details p{margin-top:10px;color:#b9c3dc;font-size:15px}
 </main>
 <footer class="footer"><img src="assets/logo.png" alt="studio VERIS" style="height:84px;width:auto;display:block;margin:0 auto 14px">© studio VERIS</footer>
 
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="assets/mangashow.js?v=7"></script>
+<script defer src="assets/works3d.js?v=6"></script>
 <script>
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -295,7 +353,26 @@ details p{margin-top:10px;color:#b9c3dc;font-size:15px}
   rep.addEventListener('click',function(){v.currentTime=0;v.play().catch(function(){})});
   var p=v.play();if(p&&p.catch)p.catch(function(){});
   /* フィルムストリップを2回分に複製してループ */
-  var tr=document.getElementById('tr');tr.innerHTML+=tr.innerHTML;
+  var tr=document.getElementById('tr');tr.innerHTML+=tr.innerHTML+tr.innerHTML;
+  /* 横に流れる帯:自動で流れ、ドラッグ/スワイプ/横スクロール/縦スクロールの勢いにも追従する */
+  (function(){
+    var st=tr.parentElement,x=0,half=0,v=0,base=reduce?0:120,drag=false,lx=0,lt=0,lastY=scrollY,last=performance.now(),vis=true;
+    function meas(){var w=tr.scrollWidth/3;if(w>50)half=w}meas();addEventListener('resize',meas);addEventListener('load',meas);tr.querySelectorAll('img').forEach(function(im){im.addEventListener('load',meas)});if(window.ResizeObserver)new ResizeObserver(meas).observe(tr);
+    st.removeAttribute('aria-hidden');st.setAttribute('aria-hidden','true');
+    st.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;lt=performance.now();v=0;st.classList.add('drag');try{st.setPointerCapture(e.pointerId)}catch(_){}});
+    st.addEventListener('pointermove',function(e){if(!drag)return;var n=performance.now(),dx=e.clientX-lx;x-=dx;var dt=Math.max(1,n-lt);v=-dx/dt*1000*.6+v*.4;lx=e.clientX;lt=n});
+    function up(){drag=false;st.classList.remove('drag')}
+    st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+    st.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();x+=e.deltaX;v=e.deltaX*20}},{passive:false});
+    new IntersectionObserver(function(es){vis=es[0].isIntersecting},{rootMargin:'100px'}).observe(st);
+    function tick(n){var dt=Math.min(.05,(n-last)/1000);last=n;
+      if(vis){var sy=scrollY,sv=(sy-lastY)/Math.max(.001,dt);lastY=sy;
+        if(!drag){x+=(base+v)*dt;v*=Math.pow(.04,dt);x+=Math.max(-900,Math.min(900,sv))*.25*dt*4}
+        if(half){x=((x%half)+half)%half;tr.style.transform='translate3d('+(-x).toFixed(1)+'px,0,0)'}}
+      else lastY=scrollY;
+      requestAnimationFrame(tick)}
+    requestAnimationFrame(tick);
+  })();
   /* 現れる演出(判定は隠れていない外側の枠 .w で行う) */
   var ws=document.querySelectorAll('.w');
   function show(w){w.classList.add('seen');var r=w.querySelector('.rv');if(r)r.classList.add('in')}
