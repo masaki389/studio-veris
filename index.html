@@ -68,6 +68,9 @@ body{background:var(--bg);color:var(--fg);font-family:"Noto Sans JP",system-ui,s
 .pb .pl::after{content:"";border-left:20px solid #fff;border-block:12px solid transparent;margin-left:6px}
 .pb:hover .pl{transform:scale(1.12);background:#5aa8ffcc}
 .w figcaption{position:relative;z-index:1;margin-top:14px;display:flex;flex-direction:column;gap:2px;font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
+.bd{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font:700 14px/1 "Noto Sans JP",sans-serif;letter-spacing:.04em;color:#2a1c00;background:linear-gradient(135deg,#ffe9a6,#f2c14e 55%,#d99a1c);box-shadow:0 0 0 1px #fff6,0 6px 22px #f2c14e55}
+.bd i{font-style:normal;font-size:11px}
 .tag{font-size:13px;color:var(--accent);letter-spacing:.06em}
 .w1{grid-column:2/6}.w2{grid-column:8/12;margin-top:140px}
 .w1 .no{left:-6%;top:-60px}.w2 .no{right:-8%;top:-60px}
@@ -201,10 +204,10 @@ details p{margin-top:10px;color:#b9c3dc;font-size:15px}
       <figcaption><span class="tag">化粧品PRアニメ(漫画広告・架空商品のサンプル)</span><strong>作品 01</strong><div class="spec"><span>9:16 縦型</span><span>63.1 SEC</span><span>SAMPLE</span></div></figcaption></figure>
     <figure class="w w2" data-par="-0.08" style="--poster:url(assets/work1.jpg)"><span class="no">02</span>
       <button class="pb rv" type="button" data-src="assets/work1.mp4" aria-label="作品02を再生"><video src="assets/work1.mp4" poster="assets/work1.jpg" muted loop playsinline preload="metadata"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
-      <figcaption><span class="tag">日常系アニメ</span><strong>作品 02</strong><div class="spec"><span>9:16 縦型</span><span>12.7 SEC</span></div></figcaption></figure>
+      <figcaption><div class="badges"><span class="bd"><i>▶</i>再生数 100万回突破</span></div><span class="tag">日常系アニメ</span><strong>作品 02</strong><div class="spec"><span>9:16 縦型</span><span>12.7 SEC</span></div></figcaption></figure>
     <figure class="w w3" style="--poster:url(assets/work4.jpg)"><span class="no">03</span>
       <button class="pb rv" type="button" data-src="assets/work4.mp4" aria-label="作品03を再生"><video src="assets/work4.mp4" data-loop-end="3.2" poster="assets/work4.jpg" muted loop playsinline preload="metadata"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
-      <figcaption><span class="tag">シニア向けアニメ(YouTube 再生100万回突破)</span><strong>作品 03</strong><div class="spec"><span>16:9 横型</span><span>18.5 SEC</span></div></figcaption></figure>
+      <figcaption><div class="badges"><span class="bd"><i>▶</i>再生数 100万回突破</span><span class="bd"><i>★</i>登録者 3,000人突破</span></div><span class="tag">シニア向けアニメ(YouTube)</span><strong>作品 03</strong><div class="spec"><span>16:9 横型</span><span>18.5 SEC</span></div></figcaption></figure>
     <figure class="w w4" style="--poster:url(assets/work3.jpg)"><span class="no">04</span>
       <button class="pb rv" type="button" data-src="assets/work3.mp4" aria-label="作品04を再生"><video src="assets/work3.mp4" poster="assets/work3.jpg" muted loop playsinline preload="metadata"></video><span class="sh"></span><span class="live"><i></i>PREVIEW</span><span class="pl"></span></button>
       <figcaption><span class="tag">心理学系アニメーション(Claude Code制作)</span><strong>作品 04</strong><div class="spec"><span>16:9 横型</span><span>22.2 SEC</span></div></figcaption></figure>
